@@ -1,0 +1,65 @@
+﻿@page
+@model ElectronicRepairService.Pages.StatusReparatiiModel
+@{
+    ViewData["Title"] = "Status reparații";
+}
+
+<h1>Status reparații</h1>
+
+@if (!User.Identity!.IsAuthenticated)
+{
+    <div class="alert alert-info">
+        Pentru a vedea statusul reparației, autentifică-te sau creează cont.
+    </div>
+}
+
+@if (User.Identity!.IsAuthenticated && !User.IsInRole("Angajat"))
+{
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <label class="form-label">Email (cu care ai lăsat dispozitivul)</label>
+            <input class="form-control" name="email" value="@Model.Email" />
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-primary" type="submit">Caută</button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Email) && Model.Comenzi.Count == 0)
+    {
+        <div class="alert alert-warning">Nu am găsit comenzi pentru acest email.</div>
+    }
+}
+
+@if (User.Identity!.IsAuthenticated)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Client</th>
+                <th>Dispozitiv</th>
+                <th>Problemă</th>
+                <th>Cost</th>
+                <th>Avans</th>
+                <th>Rămas</th>
+                <th>Status</th>
+                <th>Ridicare</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model.Comenzi)
+            {
+                <tr>
+                    <td>@c.Dispozitiv.Client.NumeComplet</td>
+                    <td>@c.Dispozitiv.Brand @c.Dispozitiv.Model (@c.Dispozitiv.Serie)</td>
+                    <td>@c.Problema</td>
+                    <td>@c.CostEstimat.ToString("0.00")</td>
+                    <td>@c.AvansPlatit.ToString("0.00")</td>
+                    <td>@( (c.CostEstimat - c.AvansPlatit).ToString("0.00") )</td>
+                    <td>@c.StareReparatie.Denumire</td>
+                    <td>@(c.DataRidicare?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

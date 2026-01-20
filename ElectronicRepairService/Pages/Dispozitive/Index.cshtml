@@ -1,0 +1,60 @@
+﻿@page
+@model ElectronicRepairService.Pages.Dispozitive.IndexModel
+
+@{
+    ViewData["Title"] = "Dispozitive";
+}
+
+<h1>Dispozitive</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Adaugare Dispozitiv</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Client
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dispozitiv[0].TipDispozitiv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dispozitiv[0].Brand)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dispozitiv[0].Model)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dispozitiv[0].Serie)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Dispozitiv) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Client.NumeComplet)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TipDispozitiv)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Brand)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Model)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Serie)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.DispozitivId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.DispozitivId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.DispozitivId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

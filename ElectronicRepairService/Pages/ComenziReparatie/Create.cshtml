@@ -1,0 +1,74 @@
+﻿@page
+@model ElectronicRepairService.Pages.ComenziReparatie.CreateModel
+
+@{
+    ViewData["Title"] = "Adaugare Comanda";
+}
+
+<h1>Adaugare Comanda</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="ComandaReparatie.DispozitivId" class="control-label"></label>
+                <select asp-for="ComandaReparatie.DispozitivId" class ="form-control" asp-items="ViewBag.DispozitivId" aria-required="true"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ComandaReparatie.DataCrearii" class="control-label"></label>
+                <input asp-for="ComandaReparatie.DataCrearii" class="form-control" />
+                <span asp-validation-for="ComandaReparatie.DataCrearii" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="ComandaReparatie.Problema" class="control-label"></label>
+                <input asp-for="ComandaReparatie.Problema" class="form-control" aria-required="true"/>
+                <span asp-validation-for="ComandaReparatie.Problema" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ComandaReparatie.CostEstimat" class="control-label"></label>
+                <input asp-for="ComandaReparatie.CostEstimat" class="form-control" />
+                <span asp-validation-for="ComandaReparatie.CostEstimat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ComandaReparatie.AvansPlatit" class="control-label"></label>
+                <input asp-for="ComandaReparatie.AvansPlatit" class="form-control" />
+                <span asp-validation-for="ComandaReparatie.AvansPlatit" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="ComandaReparatie.StareReparatieId" class="control-label"></label>
+                <select asp-for="ComandaReparatie.StareReparatieId" class ="form-control" asp-items="ViewBag.StareReparatieId" aria-required="true"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ComandaReparatie.DataRidicare" class="control-label"></label>
+                <input asp-for="ComandaReparatie.DataRidicare" class="form-control" />
+                <span asp-validation-for="ComandaReparatie.DataRidicare" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ComandaReparatie.NotaClient" class="control-label"></label>
+                <input asp-for="ComandaReparatie.NotaClient" class="form-control" />
+                <span asp-validation-for="ComandaReparatie.NotaClient" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ComandaReparatie.NotaInterna" class="control-label"></label>
+                <input asp-for="ComandaReparatie.NotaInterna" class="form-control" />
+                <span asp-validation-for="ComandaReparatie.NotaInterna" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

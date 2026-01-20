@@ -1,0 +1,154 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="py-4">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">ElectronicRepairService</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 820px;">
+            Service rapid pentru telefoane, laptopuri, PC-uri și TV-uri. Diagnostic transparent, status actualizat pe parcurs și estimare de cost înainte să înceapă reparația.
+        </p>
+
+        <div class="d-flex justify-content-center gap-2 mt-3">
+            <a class="btn btn-primary btn-lg" asp-page="/StatusReparatii">Verifică status reparație</a>
+            @if (!(User.Identity?.IsAuthenticated ?? false))
+            {
+                <a class="btn btn-outline-secondary btn-lg" asp-area="Identity" asp-page="/Account/Login">Autentificare</a>
+            }
+        </div>
+    </div>
+
+    <!-- Servicii -->
+    <h2 class="fw-bold mb-3">Servicii & prețuri estimative</h2>
+    <p class="text-muted mb-4">Prețurile sunt orientative. Costul final depinde de model și de piesele necesare.</p>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <img src="/uploads/telefon.jpg" class="rounded-circle mb-3" alt="Telefon" width="120" height="120" />
+                    <h5 class="card-title">Telefoane</h5>
+                    <p class="card-text text-muted">Ecran, baterie, port încărcare, cameră.</p>
+                    <span class="badge bg-primary">de la 150 lei</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <img src="/uploads/laptop.jpg" class="rounded-circle mb-3" alt="Laptop" width="120" height="120" />
+                    <h5 class="card-title">Laptopuri</h5>
+                    <p class="card-text text-muted">Curățare, tastatură, SSD/RAM, placă de bază.</p>
+                    <span class="badge bg-primary">de la 120 lei</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <img src="/uploads/PC.jpg" class="rounded-circle mb-3" alt="PC" width="120" height="120" />
+                    <h5 class="card-title">PC / Desktop</h5>
+                    <p class="card-text text-muted">Diagnostic, sursă, temperaturi, upgrade.</p>
+                    <span class="badge bg-primary">de la 80 lei</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <img src="/uploads/TV.jpg" class="rounded-circle mb-3" alt="TV" width="120" height="120" />
+                    <h5 class="card-title">TV / Monitoare</h5>
+                    <p class="card-text text-muted">Backlight, conectori, alimentare.</p>
+                    <span class="badge bg-primary">de la 200 lei</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- De ce noi -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-7">
+            <div class="p-4 border rounded-3 bg-light">
+                <h3 class="fw-bold mb-2">Cum lucrăm</h3>
+                <ul class="mb-0">
+                    <li>Preluare + înregistrare dispozitiv</li>
+                    <li>Diagnostic + estimare cost</li>
+                    <li>Reparație + testare</li>
+                    <li>Notificare “Gata de ridicare”</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="p-4 border rounded-3">
+                <h3 class="fw-bold mb-2">Program & contact</h3>
+                <p class="text-muted mb-1"><strong>Luni–Vineri:</strong> 09:00–18:00</p>
+                <p class="text-muted mb-1"><strong>Sâmbătă:</strong> 10:00–14:00</p>
+                <p class="text-muted mb-1"><strong>Telefon:</strong> 07xx xxx xxx</p>
+                <p class="text-muted mb-0"><strong>Adresă:</strong> Str. Exemplu nr. 10</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lucrari finalizate -->
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="fw-bold mb-0">Lucrări finalizate</h2>
+        <a class="text-decoration-none" asp-page="/StatusReparatii">Vezi status →</a>
+    </div>
+    <p class="text-muted mb-4">Exemple din service.</p>
+
+@if (Model.LucrariFinalizate == null || Model.LucrariFinalizate.Count == 0)
+{
+        <div class="alert alert-info">
+            Nu există încă lucrări finalizate (status „Predat clientului”) sau nu au poze setate.
+        </div>
+}
+else
+{
+        <div class="row g-4">
+            @foreach (var item in Model.LucrariFinalizate)
+            {
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Dispozitiv.Brand @item.Dispozitiv.Model</h5>
+                            <p class="text-muted mb-2">
+                                Problemă: @item.Problema
+                            </p>
+
+                            <div class="row g-2">
+                                <div class="col-6 text-center">
+                                    <div class="small text-muted mb-1">Before</div>
+                                    @if (!string.IsNullOrWhiteSpace(item.PozaBefore))
+                                    {
+                                        <img src="@item.PozaBefore" class="img-fluid rounded" alt="Before">
+                                    }
+                                    else
+                                    {
+                                        <div class="border rounded p-3 text-muted">Fără poză</div>
+                                    }
+                                </div>
+
+                                <div class="col-6 text-center">
+                                    <div class="small text-muted mb-1">After</div>
+                                    @if (!string.IsNullOrWhiteSpace(item.PozaAfter))
+                                    {
+                                        <img src="@item.PozaAfter" class="img-fluid rounded" alt="After">
+                                    }
+                                    else
+                                    {
+                                        <div class="border rounded p-3 text-muted">Fără poză</div>
+                                    }
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+}

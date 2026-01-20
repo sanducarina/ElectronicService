@@ -1,0 +1,108 @@
+﻿@page
+@model ElectronicRepairService.Pages.ComenziReparatie.IndexModel
+
+@using ElectronicRepairService.Enums
+
+@{
+    ViewData["Title"] = "Comenzi reparație";
+}
+
+<h1>Comenzi</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Adauga comanda</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Dispozitiv</th>
+            <th>Data creării</th>
+            <th>Descriere problemă</th>
+            <th>Cost estimat (lei)</th>
+            <th>Avans plătit (lei)</th>
+            <th>Sumă rămasă (lei)</th>
+            <th>Status</th>
+            <th>Gata de ridicare la</th>
+            <th>Notă pentru client</th>
+            <th>Poza intrare</th>
+            <th>Poza ieșire</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.ComandaReparatie)
+        {
+            var status = item.StareReparatie?.Denumire ?? "";
+            var canShowAfter = status == "Gata de ridicare" || status == "Predat clientului";
+
+            <tr>
+                <td>
+                    @item.Dispozitiv?.Brand @item.Dispozitiv?.Model
+                </td>
+
+                <td>
+                    @item.DataCrearii.ToString("dd.MM.yyyy HH:mm")
+                </td>
+
+                <td style="max-width: 320px;">
+                    @item.Problema
+                </td>
+
+                <td>
+                    @item.CostEstimat.ToString("0.00")
+                </td>
+
+                <td>
+                    @item.AvansPlatit.ToString("0.00")
+                </td>
+
+                <td>
+                    <strong>@item.SumaRamasa.ToString("0.00")</strong>
+                </td>
+
+                <td>
+                    @item.StareReparatie?.Denumire
+                </td>
+
+                <td>
+                    @(item.DataRidicare.HasValue? item.DataRidicare.Value.ToString("dd.MM.yyyy HH:mm") : "-")
+                </td>
+
+                <td style="max-width: 220px;">
+                    @(string.IsNullOrWhiteSpace(item.NotaClient) ? "-" : item.NotaClient)
+                </td>
+
+                <td>
+                    @if (!string.IsNullOrWhiteSpace(item.PozaBefore))
+                    {
+                        <img src="@item.PozaBefore" alt="Poza intrare" style="max-width:120px; max-height:120px; border-radius:8px;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </td>
+
+                <td>
+                    @if (canShowAfter && !string.IsNullOrWhiteSpace(item.PozaAfter))
+                    {
+                        <img src="@item.PozaAfter" alt="Poza iesire" style="max-width:120px; max-height:120px; border-radius:8px;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </td>
+
+
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ComandaReparatieId">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ComandaReparatieId">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ComandaReparatieId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
